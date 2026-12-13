@@ -137,7 +137,7 @@
   <a class="logo" href="./" aria-label="WAZAM home"><img src="brand/wazam-mark-on-light.svg" alt="" width="39" height="24">WAZAM</a>
   <div class="tagline">Nature just got subtitles.</div>
   <h1>Privacy Policy</h1>
-  <div class="effective-date">Effective Date: April 6, 2026 &nbsp;|&nbsp; Last Updated: December 5, 2026</div>
+  <div class="effective-date">Effective Date: April 6, 2026 &nbsp;|&nbsp; Last Updated: December 13, 2026</div>
 </header>
 
 <main id="main" tabindex="-1">
@@ -164,18 +164,18 @@
 <p>On your device, the app keeps a copy of your most recent recordings (about 50) so you can replay them from your results and History. These copies stay in the app's own storage on your phone and are not uploaded again. Older recordings are deleted automatically as new ones are added. You can delete them all at any time with Clear History in Settings, or by deleting the app. Like other app data, they may be included in your device's own backups (for example iCloud or Google backups) if you have backups turned on.</p>
 
 <p><strong>Location Data (Optional)</strong></p>
-<p>If you grant location permission, WAZAM reads your device's location (latitude and longitude) when you tap Listen, to favor species known to occur in your region. Tapping Listen is also when the app first asks for location permission. If you have already allowed location, the app also reads it once when the intro opens (for example, when you replay it from Settings), to show an example of a bird common near you. From version 1.7.0, the app asks only for your approximate location, and it rounds the coordinates to two decimal places (an area about 1 km, or just over half a mile, across) before using or sending them, even if you have turned on precise location in your phone's settings. Earlier versions use your precise location if you allowed it. WAZAM only requests location while you are using the app; it never tracks your location in the background.</p>
+<p>If you grant location permission, WAZAM reads your device's location (latitude and longitude) when you tap Listen, to favor birds known to occur in your region (frogs and insects don't use location). Tapping Listen is also when the app first asks for location permission. If you have already allowed location, the app also reads it once when the intro opens (for example, when you replay it from Settings), to show an example of a bird common near you. From version 1.7.0, the app asks only for your approximate location, and it rounds the coordinates to two decimal places (an area about 1 km, or just over half a mile, across) before using or sending them, even if you have turned on precise location in your phone's settings. Earlier versions use your precise location if you allowed it. WAZAM only requests location while you are using the app; it never tracks your location in the background.</p>
 <ul>
   <li>Your coordinates are sent with each identification request. Our server converts them into a region code (for example "US-CA") using OpenStreetMap's Nominatim service, which receives the coordinates for that lookup (see Section 10).</li>
   <li>When the intro shows a bird common near you, the app sends your coordinates to our server for that lookup. Our server rounds them to the nearest 0.1 degree, an area about 11 km (7 miles) across, before asking Nominatim for your region code and eBird for birds seen there, so neither service receives your exact location. We do not save these coordinates in any database. Only the rounded area and the bird found for it are kept in our server's memory, for up to 24 hours, so that nearby lookups can reuse the answer; they are not linked to you. The coordinates the app sent (approximate from version 1.7.0, precise in earlier versions) are part of the request's address, so they appear in our server logs, which are deleted automatically after 30 days.</li>
   <li>For an identification request, we do not save your coordinates in any database. They may appear in our server logs, which are deleted automatically after 30 days.</li>
-  <li><strong>If you submit feedback</strong> on an identification ("Was this correct?"), the coordinates of that identification (approximate from version 1.7.0, precise in earlier versions) are saved with your feedback and retained in our cloud storage (Google Cloud Storage) to improve our models. See "Feedback Data" below.</li>
+  <li><strong>If you submit feedback</strong> on an identification ("Was this right?"), the coordinates of that identification (approximate from version 1.7.0, precise in earlier versions) are saved with your feedback and retained in our cloud storage (Google Cloud Storage). See "Feedback Data" below.</li>
   <li>Location is never shared with advertisers.</li>
   <li>Location is entirely optional: the app works without location access.</li>
 </ul>
 
 <p><strong>Feedback Data</strong></p>
-<p>When you answer "Was this correct?" after an identification, we collect:</p>
+<p>When you answer "Was this right?" after an identification, we collect:</p>
 <ul>
   <li>Whether the identification was correct or incorrect, and your correction, if provided</li>
   <li>The species that was identified, the top three suggestions, and their confidence levels</li>
@@ -183,8 +183,9 @@
   <li>The length of the recording and how many segments were analyzed (not the audio itself)</li>
   <li>The app version and platform (iOS or Android)</li>
   <li>A random identifier for that identification request</li>
+  <li>The time you sent your feedback, and which of the results you rated</li>
 </ul>
-<p>Feedback is used to improve WAZAM's identification accuracy. It is not linked to your name, email address, or an account. Please note that these coordinates can reveal where you were when you made a recording: to within about 1 km from version 1.7.0, and precisely in earlier versions.</p>
+<p>Feedback is kept to measure and improve WAZAM's accuracy, and may be used to train future versions of its models. It is not linked to your name, email address, or an account. Please note that these coordinates can reveal where you were when you made a recording: to within about 1 km from version 1.7.0, and precisely in earlier versions.</p>
 
 <p><strong>Usage Analytics</strong></p>
 <p>For each identification, our server records a short summary: the time, your region code (state or province level, if location was available), the top species identified and its confidence, and how long processing took. These summaries contain no audio, coordinates, IP address, or device identifiers. They help us understand how the app is used and identify technical issues.</p>
@@ -229,9 +230,9 @@
 <p>We use the information we collect to:</p>
 <ul>
   <li>Identify bird, frog, and insect species from your audio recordings</li>
-  <li>Favor species known to occur in your geographic region</li>
+  <li>Favor birds known to occur in your geographic region</li>
   <li>Check whether you have an active WAZAM Pro subscription, and apply the matching daily identification limit</li>
-  <li>Improve the accuracy of our AI identification models using feedback</li>
+  <li>Measure and improve WAZAM's accuracy using feedback, which may be used to train future versions of its models</li>
   <li>Diagnose and fix technical problems with the app, and protect our service from abuse</li>
   <li>Understand general usage patterns to improve the user experience</li>
 </ul>
@@ -255,9 +256,10 @@
   <li><strong>Audio recordings on your device:</strong> The most recent recordings (about 50) are kept in the app on your phone for playback, until you clear your History or delete the app</li>
   <li><strong>Location sent with identifications or from the intro:</strong> Not saved, except in server logs, which are deleted after 30 days</li>
   <li><strong>Location sent with feedback:</strong> Retained with that feedback, as below</li>
-  <li><strong>Feedback data:</strong> Retained indefinitely to train future models</li>
+  <li><strong>Feedback data:</strong> Retained indefinitely, to measure and improve WAZAM's accuracy; it may be used to train future versions of its models</li>
   <li><strong>Usage analytics:</strong> Retained indefinitely; these summaries contain no audio, coordinates, IP address, or device identifiers</li>
   <li><strong>Server logs:</strong> Deleted automatically after 30 days</li>
+  <li><strong>Crash reports:</strong> Stored by Sentry and deleted automatically after 30 days</li>
   <li><strong>Daily-limit counters:</strong> Identified only by a keyed one-way hash of your IP address or anonymous app user ID, never the address or ID itself; deleted automatically within about two days</li>
   <li><strong>Subscription status:</strong> RevenueCat keeps the subscription record linked to your anonymous app user ID, and Apple or Google keep their purchase records, under their own policies. Our server keeps a one-way hash of the ID in memory for a few minutes for the subscription check, and a keyed one-way hash of it as a daily-limit counter, deleted automatically within about two days.</li>
 </ul>
@@ -266,11 +268,11 @@
 <p>You have the following rights regarding your information:</p>
 <ul>
   <li><strong>Microphone access:</strong> You can revoke microphone permission at any time in your device settings. The app cannot identify sounds without it.</li>
-  <li><strong>Location access:</strong> You can revoke location permission at any time. The app continues to work without location; it just can't favor species from your region.</li>
+  <li><strong>Location access:</strong> You can revoke location permission at any time. The app continues to work without location; it just can't favor birds from your region.</li>
   <li><strong>Recordings on your device:</strong> You can delete all saved recordings at any time with Clear History in Settings.</li>
   <li><strong>Feedback:</strong> Feedback is optional; if you don't want your location saved, don't submit feedback, or turn off location access first.</li>
   <li><strong>Subscriptions:</strong> You can manage or cancel WAZAM Pro at any time in your App Store or Google Play account settings. Deleting the app does not cancel a subscription.</li>
-  <li><strong>Data deletion:</strong> We do not keep WAZAM accounts or user profiles. If you want feedback you submitted to be deleted, email us with the approximate date, time, and place, and we will delete any records we can match. If you want the subscription record that RevenueCat keeps for your app deleted, email us with your App Store or Google Play order ID so we can find it. Apple and Google keep their own purchase records under their policies.</li>
+  <li><strong>Data deletion:</strong> We do not keep WAZAM accounts or user profiles, so we can find your records only from details you give us. If you want feedback you submitted to be deleted, email <a href="mailto:support@wazam.ai">support@wazam.ai</a> with the approximate date, time, and place, and we will delete any records we can match. Feedback sent without location access has no place to match on, so we may not be able to find it. Usage summaries contain nothing that identifies you, so we can't find yours to delete them; server logs and crash reports are deleted automatically after 30 days. If you want the subscription record that RevenueCat keeps for your app deleted, email us with your App Store or Google Play order ID so we can find it. Apple and Google keep their own purchase records under their policies.</li>
 </ul>
 
 <h2>8. Children's Privacy</h2>
@@ -292,7 +294,7 @@
   <li><strong>RevenueCat:</strong> Manages WAZAM Pro subscription status, using an anonymous app user ID. <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat Privacy Policy</a></li>
   <li><strong>Apple App Store &amp; Google Play:</strong> Process subscription purchases and payments. <a href="https://www.apple.com/legal/privacy/" target="_blank">Apple Privacy Policy</a> · <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
   <li><strong>OpenStreetMap Nominatim:</strong> Converts coordinates into a region code (only if you allow location access). <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank">OpenStreetMap Foundation Privacy Policy</a></li>
-  <li><strong>eBird API (Cornell Lab of Ornithology):</strong> Regional species data, used to favor species from your region. <a href="https://www.birds.cornell.edu/home/privacy" target="_blank">Cornell Lab Privacy Policy</a></li>
+  <li><strong>eBird API (Cornell Lab of Ornithology):</strong> Regional bird species data, used to favor birds from your region. <a href="https://www.birds.cornell.edu/home/privacy" target="_blank">Cornell Lab Privacy Policy</a></li>
   <li><strong>Wikipedia &amp; Wikimedia Commons (Wikimedia Foundation):</strong> Species photos and descriptions are loaded by the app directly from Wikimedia, which receives your device's IP address and the species name, as with any web request (see Section 5). No location, recordings, or subscription information is sent. <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank">Wikimedia Privacy Policy</a></li>
   <li><strong>Expo (app updates):</strong> The app checks Expo's update service for app updates, which receives your IP address, platform, app version, and a random identifier created when the app is installed (EAS-Client-ID). That identifier isn't linked to your name, email address, or any account, and is used only to deliver app updates. <a href="https://expo.dev/privacy" target="_blank">Expo Privacy Policy</a></li>
   <li><strong>Sentry (Functional Software, Inc.):</strong> Crash and error reports from version 1.7.0, stored in the United States and deleted after 30 days (see Section 2). <a href="https://sentry.io/privacy/" target="_blank">Sentry Privacy Policy</a></li>
@@ -317,7 +319,7 @@
   <ul class="footer-links">
     <li><a href="./">Home</a></li>
     <li><a href="privacy-policy.html">Privacy Policy</a></li>
-    <li><a href="terms.html">Terms of Service</a></li>
+    <li><a href="terms.html">Terms of Use</a></li>
     <li><a href="mailto:support@wazam.ai">Contact</a></li>
   </ul>
   <p>© 2026 WAZAM. All rights reserved.</p>
